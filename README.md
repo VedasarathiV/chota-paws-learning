@@ -67,6 +67,6 @@ Simply open the `index.html` file in your preferred web browser!
 
 ## 📄 License
 
-This project is open-source and free to use for educational purposes.
+This project is open-source and available under the **MIT License**. You are free to use, modify, and distribute it for free.
 
 **Developed with ❤️ for little learners everywhere!**
