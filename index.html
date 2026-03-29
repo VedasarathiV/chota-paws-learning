@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <title>Chota Paws - Fun English Learning Adventure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Comic Neue', cursive;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .floating-elements::before {
+            content: '📚 ⭐ 🎈 🌟 📖 ✨ 🎯 🌈 🎨 🎭 🎪 🎊';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            right: -50px;
+            bottom: -50px;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: floatAround 20s linear infinite;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            opacity: 0.6;
+            font-size: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .floating-item { font-size: 2rem; }
+        }
+
+        @keyframes floatBook {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(3deg); }
+            50% { transform: translateY(-8px) rotate(-2deg); }
+            75% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 0.4; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0px); opacity: 0.6; }
+            100% { transform: translateY(-100px) translateX(30px); opacity: 0; }
+        }
+
+        @keyframes floatAround {
+            0% { transform: translateX(-100%) translateY(0px) rotate(0deg); }
+            25% { transform: translateX(0%) translateY(-20px) rotate(90deg); }
+            50% { transform: translateX(100%) translateY(0px) rotate(180deg); }
+            75% { transform: translateX(0%) translateY(20px) rotate(270deg); }
+            100% { transform: translateX(-100%) translateY(0px) rotate(360deg); }
+        }
+
+        .floating-book { animation: floatBook 8s ease-in-out infinite; }
+        .floating-star { animation: twinkle 3s ease-in-out infinite; }
+        .floating-balloon { animation: floatUp 12s linear infinite; }
+
+        .page-transition {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .bounce-in {
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.5) translateY(-30px); opacity: 0; }
+            50% { transform: scale(1.05) translateY(-5px); opacity: 0.8; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .btn-responsive {
+            min-height: 44px;
+            touch-action: manipulation;
+            transition: all 0.2s ease;
+        }
+
+        @media (min-width: 640px) {
+            .btn-responsive { min-height: 48px; }
+        }
+
+        .responsive-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 640px) {
+            .responsive-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .responsive-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .alphabet-grid {
+            display: grid;
+            gap: 0.25rem;
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        @media (min-width: 480px) {
+            .alphabet-grid { 
+                grid-template-columns: repeat(6, 1fr);
+                gap: 0.5rem;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .alphabet-grid { grid-template-columns: repeat(8, 1fr); }
+        }
+
+        @media (min-width: 768px) {
+            .alphabet-grid { grid-template-columns: repeat(10, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .alphabet-grid { grid-template-columns: repeat(13, 1fr); }
+        }
+
+        .level-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 640px) {
+            .level-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .level-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (min-width: 1280px) {
+            .level-grid { grid-template-columns: repeat(5, 1fr); }
+        }
+
+        .title-responsive {
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 480px) {
+            .title-responsive { font-size: 1.875rem; }
+        }
+
+        @media (min-width: 640px) {
+            .title-responsive { font-size: 2.25rem; }
+        }
+
+        @media (min-width: 768px) {
+            .title-responsive { font-size: 3rem; }
+        }
+
+        @media (min-width: 1024px) {
+            .title-responsive { font-size: 3.75rem; }
+        }
+
+        /* Enhanced mobile styles */
+        @media (max-width: 479px) {
+            .mobile-padding { padding: 0.75rem; }
+            .mobile-text { font-size: 0.875rem; }
+            .mobile-title { font-size: 1.25rem; }
+            .mobile-button { 
+                padding: 0.75rem 1rem; 
+                font-size: 0.875rem;
+                min-height: 44px;
+            }
+        }
+
+        /* Touch-friendly interactions */
+        @media (hover: none) and (pointer: coarse) {
+            .btn-responsive:hover {
+                transform: none;
+            }
+            .btn-responsive:active {
+                transform: scale(0.95);
+                transition: transform 0.1s;
+            }
+        }
+
+        /* Prevent zoom on double tap */
+        * {
+            touch-action: manipulation;
+        }
+
+        input, textarea, select {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- WELCOME PAGE -->
+    <div id="welcomePage" class="min-h-screen relative page-transition">
+        <!-- Floating Elements -->
+        <div class="floating-elements"></div>
+        
+        <!-- Header -->
+        <header class="fixed top-0 left-0 right-0 z-30 bg-transparent backdrop-blur-sm">
+            <div class="max-w-6xl mx-auto mobile-padding px-4 py-3 sm:py-4">
+                <div class="flex justify-between items-center bg-white bg-opacity-20 backdrop-blur-md rounded-2xl mobile-padding px-4 py-3 sm:px-6 sm:py-4 border-2 border-white border-opacity-30">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="bg-gradient-to-r from-pink-400 to-purple-500 rounded-full p-2 sm:p-3 animate-pulse">
+                            <span class="text-lg sm:text-xl md:text-2xl lg:text-3xl">🐾</span>
+                        </div>
+                        <div>
+                            <h1 class="mobile-title text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-white drop-shadow-lg">
+                                CHOTA PAWS
+                            </h1>
+                            <p class="mobile-text text-xs sm:text-sm text-white opacity-90">Fun Learning Adventure!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-1 sm:gap-2">
+                        <div class="animate-bounce text-lg sm:text-xl md:text-2xl">🎮</div>
+                        <button onclick="showNameInput()" class="mobile-button bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 rounded-full font-bold shadow-lg transform hover:scale-105 transition-all mobile-text text-sm sm:text-base btn-responsive border-2 border-white border-opacity-30">
+                            🎯 Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Welcome Content -->
+        <div class="flex items-center justify-center min-h-screen relative z-20 pt-20 px-4">
+            <div class="text-center bounce-in max-w-4xl">
+                <h1 class="title-responsive font-bold text-white drop-shadow-lg hover:scale-105 transition-all cursor-pointer text-center leading-tight mb-4" onclick="celebrateWelcome()">
+                    🌟 Welcome to Chota Paws! 🌟
+                </h1>
+                
+                <p class="text-lg sm:text-xl md:text-2xl text-white opacity-90 text-center mb-8 sm:mb-12">
+                    Fun English Learning Adventure for Kids! ✨
+                </p>
+                
+                <div class="flex justify-center">
+                    <button onclick="showNameInput()" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white text-lg sm:text-xl md:text-2xl font-bold py-4 px-6 sm:py-5 sm:px-8 md:py-6 md:px-10 rounded-full shadow-lg transform hover:scale-105 transition-all btn-responsive">
+                        🎯 Start Learning!
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Why Choose Us Section -->
+        <div class="py-8 sm:py-12 md:py-16 px-4 relative z-10">
+            <div class="max-w-6xl mx-auto relative z-10">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg text-center mb-4">
+                    🐾 Why Kids Love Chota Paws
+                </h2>
+                <p class="text-base sm:text-lg md:text-xl text-white opacity-90 text-center mb-8">
+                    Discover what makes our paw-some learning adventure special!
+                </p>
+                
+                <div class="responsive-grid">
+                    <div class="bg-white bg-opacity-95 backdrop-blur-md rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 hover:bg-gradient-to-br hover:from-blue-100 hover:to-blue-200 hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="text-3xl sm:text-4xl md:text-5xl mb-3">🎮</div>
+                        <h3 class="text-lg sm:text-xl font-bold text-blue-600 mb-2">Gamified Learning</h3>
+                        <p class="text-gray-700 text-sm sm:text-base">Turn studying into playing with interactive games!</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-95 backdrop-blur-md rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 hover:bg-gradient-to-br hover:from-green-100 hover:to-green-200 hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="text-3xl sm:text-4xl md:text-5xl mb-3">💾</div>
+                        <h3 class="text-lg sm:text-xl font-bold text-green-600 mb-2">Auto Save</h3>
+                        <p class="text-gray-700 text-sm sm:text-base">Your progress saves automatically in your browser!</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-95 backdrop-blur-md rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 hover:bg-gradient-to-br hover:from-purple-100 hover:to-purple-200 hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="text-3xl sm:text-4xl md:text-5xl mb-3">👨‍👩‍👧‍👦</div>
+                        <h3 class="text-lg sm:text-xl font-bold text-purple-600 mb-2">All Ages Welcome</h3>
+                        <p class="text-gray-700 text-sm sm:text-base">Perfect for kids, teens, and adults!</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-95 backdrop-blur-md rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 hover:bg-gradient-to-br hover:from-orange-100 hover:to-orange-200 hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        <div class="text-3xl sm:text-4xl md:text-5xl mb-3">💯</div>
+                        <h3 class="text-lg sm:text-xl font-bold text-orange-600 mb-2">100% Free</h3>
+                        <p class="text-gray-700 text-sm sm:text-base">Complete access with no hidden costs!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="mainDashboard" class="hidden gradient-bg relative page-transition">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 bg-black bg-opacity-20 z-0"></div>
+        
+        <!-- Floating Elements -->
+        <div class="floating-elements"></div>
+        
+        <!-- Header -->
+        <header class="bg-white bg-opacity-90 backdrop-blur-md mobile-padding p-3 sm:p-4 shadow-lg relative z-20">
+            <div class="flex flex-col sm:flex-row justify-between items-center max-w-6xl mx-auto gap-3">
+                <h1 class="mobile-title text-xl sm:text-2xl md:text-3xl font-bold text-purple-600">🐾 Chota Paws</h1>
+                <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-center w-full sm:w-auto">
+                    <!-- User Profile Section -->
+                    <div class="flex items-center gap-2 bg-white bg-opacity-20 backdrop-blur-sm rounded-full px-3 py-2 border border-purple-300">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-purple-300 flex items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 overflow-hidden">
+                            <div id="headerProfilePicture" class="text-lg sm:text-xl">🐾</div>
+                            <img id="headerProfilePhoto" class="w-full h-full object-cover hidden" alt="Profile">
+                        </div>
+                        <span id="welcomeUser" class="text-purple-600 font-bold mobile-text text-sm sm:text-base text-center truncate max-w-[100px] sm:max-w-[120px]"></span>
+                    </div>
+                    <div class="flex gap-2 sm:gap-3">
+                        <button onclick="showProgressPage()" class="mobile-button bg-green-500 hover:bg-green-600 text-white px-3 py-2 sm:px-4 sm:py-2 rounded-full font-bold transition-all mobile-text text-sm btn-responsive">
+                            📊 Progress
+                        </button>
+                        <button onclick="handleLogout()" class="mobile-button bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white px-3 py-2 sm:px-4 sm:py-2 rounded-full font-bold transition-all mobile-text text-sm btn-responsive border-2 border-white border-opacity-30 shadow-lg transform hover:scale-105">
+                            🚪 Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Learning Page -->
+        <div id="landingPage" class="min-h-screen text-center px-4 py-8 relative">
+            <div class="relative z-10 max-w-6xl mx-auto">
+                <div class="flex flex-col items-center justify-center mb-8">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white drop-shadow-lg mb-4">
+                        🎓 Let's Learn English!
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl md:text-2xl text-white opacity-90 mb-6 sm:mb-8">
+                        Choose your level and start your adventure! 🚀
+                    </p>
+
+                    <button onclick="showLevels()" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white text-lg sm:text-xl md:text-2xl font-bold py-4 px-6 sm:py-5 sm:px-8 rounded-full shadow-lg transform hover:scale-105 transition-all btn-responsive">
+                        🎯 Choose Learning Level!
+                    </button>
+                </div>
+
+                <!-- Interactive Alphabet Learning Section -->
+                <div class="mb-8">
+                    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-4 sm:p-6 border-2 border-indigo-200">
+                        <h4 class="text-lg sm:text-xl font-bold text-indigo-700 mb-4 text-center">🔤 Interactive Alphabet & Numbers</h4>
+                        <p class="text-indigo-600 text-center mb-4 text-sm sm:text-base">Click any letter or number to learn!</p>
+                        
+                        <!-- Alphabet Grid -->
+                        <div class="alphabet-grid mb-4">
+                            <button onclick="playAlphabet('A')" class="alphabet-btn bg-red-200 hover:bg-red-300 text-red-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">A</button>
+                            <button onclick="playAlphabet('B')" class="alphabet-btn bg-orange-200 hover:bg-orange-300 text-orange-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">B</button>
+                            <button onclick="playAlphabet('C')" class="alphabet-btn bg-yellow-200 hover:bg-yellow-300 text-yellow-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">C</button>
+                            <button onclick="playAlphabet('D')" class="alphabet-btn bg-green-200 hover:bg-green-300 text-green-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">D</button>
+                            <button onclick="playAlphabet('E')" class="alphabet-btn bg-blue-200 hover:bg-blue-300 text-blue-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">E</button>
+                            <button onclick="playAlphabet('F')" class="alphabet-btn bg-indigo-200 hover:bg-indigo-300 text-indigo-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">F</button>
+                            <button onclick="playAlphabet('G')" class="alphabet-btn bg-purple-200 hover:bg-purple-300 text-purple-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">G</button>
+                            <button onclick="playAlphabet('H')" class="alphabet-btn bg-pink-200 hover:bg-pink-300 text-pink-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">H</button>
+                            <button onclick="playAlphabet('I')" class="alphabet-btn bg-red-200 hover:bg-red-300 text-red-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">I</button>
+                            <button onclick="playAlphabet('J')" class="alphabet-btn bg-orange-200 hover:bg-orange-300 text-orange-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">J</button>
+                            <button onclick="playAlphabet('K')" class="alphabet-btn bg-yellow-200 hover:bg-yellow-300 text-yellow-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">K</button>
+                            <button onclick="playAlphabet('L')" class="alphabet-btn bg-green-200 hover:bg-green-300 text-green-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">L</button>
+                            <button onclick="playAlphabet('M')" class="alphabet-btn bg-blue-200 hover:bg-blue-300 text-blue-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">M</button>
+                            <button onclick="playAlphabet('N')" class="alphabet-btn bg-indigo-200 hover:bg-indigo-300 text-indigo-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">N</button>
+                            <button onclick="playAlphabet('O')" class="alphabet-btn bg-purple-200 hover:bg-purple-300 text-purple-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">O</button>
+                            <button onclick="playAlphabet('P')" class="alphabet-btn bg-pink-200 hover:bg-pink-300 text-pink-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">P</button>
+                            <button onclick="playAlphabet('Q')" class="alphabet-btn bg-red-200 hover:bg-red-300 text-red-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">Q</button>
+                            <button onclick="playAlphabet('R')" class="alphabet-btn bg-orange-200 hover:bg-orange-300 text-orange-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">R</button>
+                            <button onclick="playAlphabet('S')" class="alphabet-btn bg-yellow-200 hover:bg-yellow-300 text-yellow-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">S</button>
+                            <button onclick="playAlphabet('T')" class="alphabet-btn bg-green-200 hover:bg-green-300 text-green-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">T</button>
+                            <button onclick="playAlphabet('U')" class="alphabet-btn bg-blue-200 hover:bg-blue-300 text-blue-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">U</button>
+                            <button onclick="playAlphabet('V')" class="alphabet-btn bg-indigo-200 hover:bg-indigo-300 text-indigo-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">V</button>
+                            <button onclick="playAlphabet('W')" class="alphabet-btn bg-purple-200 hover:bg-purple-300 text-purple-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">W</button>
+                            <button onclick="playAlphabet('X')" class="alphabet-btn bg-pink-200 hover:bg-pink-300 text-pink-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">X</button>
+                            <button onclick="playAlphabet('Y')" class="alphabet-btn bg-red-200 hover:bg-red-300 text-red-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">Y</button>
+                            <button onclick="playAlphabet('Z')" class="alphabet-btn bg-orange-200 hover:bg-orange-300 text-orange-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">Z</button>
+                        </div>
+                        
+                        <!-- Numbers Grid -->
+                        <div class="mb-4">
+                            <h5 class="text-md font-bold text-indigo-700 mb-2 text-center">🔢 Numbers (0-9)</h5>
+                            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                                <button onclick="playNumber('0')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">0</button>
+                                <button onclick="playNumber('1')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">1</button>
+                                <button onclick="playNumber('2')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">2</button>
+                                <button onclick="playNumber('3')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">3</button>
+                                <button onclick="playNumber('4')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">4</button>
+                                <button onclick="playNumber('5')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">5</button>
+                                <button onclick="playNumber('6')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">6</button>
+                                <button onclick="playNumber('7')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">7</button>
+                                <button onclick="playNumber('8')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">8</button>
+                                <button onclick="playNumber('9')" class="number-btn bg-cyan-200 hover:bg-cyan-300 text-cyan-800 font-bold py-2 px-1 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive min-h-[40px]">9</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Learning Display Area -->
+                        <div id="alphabetDisplay" class="bg-white rounded-lg p-4 border-2 border-indigo-300 text-center hidden">
+                            <div class="text-4xl mb-2" id="displayLetter">A</div>
+                            <div class="text-lg font-bold text-indigo-700 mb-2" id="displaySound">Letter A says "Ay"</div>
+                            <div class="text-sm text-gray-600" id="displayExamples">Examples: Apple, Ant, Airplane</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How to Use Guide -->
+                <div class="bg-white bg-opacity-95 backdrop-blur-md rounded-2xl p-4 sm:p-6 md:p-8 shadow-xl">
+                    <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-purple-600 mb-4">🐾 How to Use Chota Paws!</h3>
+                    <p class="text-sm sm:text-base md:text-lg text-gray-700 mb-6">
+                        Follow these simple steps to start your English learning adventure!
+                    </p>
+                    
+                    <div class="responsive-grid mb-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 border-2 border-blue-200">
+                            <div class="text-3xl sm:text-4xl mb-3">1️⃣</div>
+                            <div class="font-bold text-blue-700 mb-2">Choose Your Level</div>
+                            <div class="text-sm text-blue-600">Pick Easy, Beginner, Intermediate, Advanced, or Mixed!</div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border-2 border-green-200">
+                            <div class="text-3xl sm:text-4xl mb-3">2️⃣</div>
+                            <div class="font-bold text-green-700 mb-2">Select Learning Mode</div>
+                            <div class="text-sm text-green-600">Try Quiz Mode or Test Mode for different challenges!</div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-4 border-2 border-orange-200">
+                            <div class="text-3xl sm:text-4xl mb-3">3️⃣</div>
+                            <div class="font-bold text-orange-700 mb-2">Learn & Practice</div>
+                            <div class="text-sm text-orange-600">Read words, understand meanings, see examples!</div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4 border-2 border-purple-200">
+                            <div class="text-3xl sm:text-4xl mb-3">4️⃣</div>
+                            <div class="font-bold text-purple-700 mb-2">Track Progress</div>
+                            <div class="text-sm text-purple-600">Watch your score grow and see improvement!</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Learning Tips -->
+                    <div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-4 sm:p-6 border-2 border-yellow-200">
+                        <h4 class="text-lg font-bold text-orange-700 mb-3">💡 Learning Tips:</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                            <div class="flex items-start gap-2">
+                                <span class="text-lg">📖</span>
+                                <span>Read example sentences to understand word usage</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-lg">🗣️</span>
+                                <span>Say each word out loud for better memory</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-lg">✍️</span>
+                                <span>Start with Quiz Mode, then try Test Mode</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-lg">🔄</span>
+                                <span>Repeat levels to strengthen your knowledge</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Selection Page -->
+        <div id="levelPage" class="hidden min-h-screen p-4 sm:p-6 md:p-8 relative page-transition">
+            <div class="relative z-10 max-w-7xl mx-auto">
+                <button onclick="showLanding()" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg font-bold mb-6 text-sm sm:text-base btn-responsive">
+                    ← Back to Dashboard
+                </button>
+                
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 text-center mb-8">Choose Your Level! 🎯</h2>
+                
+                <div class="level-grid">
+                    <div class="bg-white bg-opacity-95 rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 transition-all cursor-pointer border-4 border-blue-400">
+                        <div class="text-4xl sm:text-5xl md:text-6xl mb-4">🐣</div>
+                        <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-blue-600 mb-2">Easy</h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">Perfect for first steps!</p>
+                        <div class="bg-blue-100 rounded-lg p-2 mb-4">
+                            <span class="font-bold text-blue-700 text-sm sm:text-base">10 Words</span>
+                        </div>
+                        <button onclick="startGame('easy')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg w-full text-base btn-responsive">
+                            Start Learning! 🎯
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-95 rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 transition-all cursor-pointer border-4 border-green-400">
+                        <div class="text-4xl sm:text-5xl md:text-6xl mb-4">🌱</div>
+                        <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-green-600 mb-2">Beginner</h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">Start your English journey!</p>
+                        <div class="bg-green-100 rounded-lg p-2 mb-4">
+                            <span class="font-bold text-green-700 text-sm sm:text-base">20 Words</span>
+                        </div>
+                        <button onclick="startGame('beginner')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg w-full text-base btn-responsive">
+                            Start Learning! 🎯
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-95 rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 transition-all cursor-pointer border-4 border-orange-400">
+                        <div class="text-4xl sm:text-5xl md:text-6xl mb-4">📚</div>
+                        <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-orange-600 mb-2">Intermediate</h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">Ready for more challenge!</p>
+                        <div class="bg-orange-100 rounded-lg p-2 mb-4">
+                            <span class="font-bold text-orange-700 text-sm sm:text-base">20 Words</span>
+                        </div>
+                        <button onclick="startGame('intermediate')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg w-full text-base btn-responsive">
+                            Start Learning! 🎯
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-95 rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 transition-all cursor-pointer border-4 border-red-400">
+                        <div class="text-4xl sm:text-5xl md:text-6xl mb-4">🔥</div>
+                        <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-red-600 mb-2">Advanced</h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">Master difficult vocabulary!</p>
+                        <div class="bg-red-100 rounded-lg p-2 mb-4">
+                            <span class="font-bold text-red-700 text-sm sm:text-base">20 Words</span>
+                        </div>
+                        <button onclick="startGame('advanced')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-lg w-full text-base btn-responsive">
+                            Start Learning! 🎯
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-95 rounded-2xl p-4 sm:p-6 text-center shadow-xl hover:transform hover:scale-105 transition-all cursor-pointer border-4 border-purple-400">
+                        <div class="text-4xl sm:text-5xl md:text-6xl mb-4">🎭</div>
+                        <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-purple-600 mb-2">Mixed</h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">All levels for variety!</p>
+                        <div class="bg-purple-100 rounded-lg p-2 mb-4">
+                            <span class="font-bold text-purple-700 text-sm sm:text-base">70 Words</span>
+                        </div>
+                        <button onclick="startGame('mixed')" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-4 rounded-lg w-full text-base btn-responsive">
+                            Start Learning! 🎯
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Page -->
+        <div id="gamePage" class="hidden min-h-screen mobile-padding p-4 sm:p-6 md:p-8 relative page-transition">
+            <div class="max-w-4xl mx-auto relative z-10">
+                <!-- Game Header -->
+                <div class="flex flex-col gap-4 mb-6">
+                    <div class="flex justify-start">
+                        <button onclick="backToLevels()" class="mobile-button bg-purple-500 hover:bg-purple-600 text-white px-4 py-3 rounded-lg font-bold mobile-text text-base btn-responsive">
+                            ← Back to Levels
+                        </button>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h2 class="mobile-title text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-2" id="gameTitle">Learning Words! 🎮</h2>
+                        <div class="flex justify-center items-center gap-2 sm:gap-4 text-gray-700 mobile-text text-base sm:text-lg flex-wrap">
+                            <div class="bg-black bg-opacity-30 backdrop-blur-sm rounded-lg px-2 sm:px-3 py-1 text-white">
+                                <span id="currentWordNumber">1</span> / <span id="totalWords">10</span>
+                            </div>
+                            <div class="bg-black bg-opacity-30 backdrop-blur-sm rounded-lg px-2 sm:px-3 py-1 text-white">
+                                Score: <span id="gameScore">0</span>
+                            </div>
+                            <div class="bg-black bg-opacity-30 backdrop-blur-sm rounded-lg px-2 sm:px-3 py-1">
+                                <span class="font-bold text-white mobile-text text-base" id="levelName">Easy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Word Learning Card -->
+                <div class="bg-white bg-opacity-95 backdrop-blur-md rounded-2xl shadow-2xl mobile-padding p-4 sm:p-6 md:p-8 text-center mb-6">
+                    <div class="mb-6">
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-purple-600 mb-6 leading-tight break-words uppercase tracking-wider" id="currentWord">LOADING...</h3>
+                        
+                        <!-- Mode Toggle -->
+                        <div class="flex gap-2 sm:gap-3 justify-center mb-6">
+                            <button onclick="setLearningMode('quiz')" id="quizModeBtn" class="mobile-button bg-purple-600 text-white font-bold py-3 px-3 sm:px-4 md:px-6 rounded-lg transition-all mobile-text text-base btn-responsive flex-1 max-w-[140px] sm:max-w-[150px]">
+                                🎯 Quiz Mode
+                            </button>
+                            <button onclick="setLearningMode('test')" id="testModeBtn" class="mobile-button bg-gray-300 text-gray-600 font-bold py-3 px-3 sm:px-4 md:px-6 rounded-lg transition-all mobile-text text-base btn-responsive flex-1 max-w-[140px] sm:max-w-[150px]">
+                                📝 Test Mode
+                            </button>
+                        </div>
+                        
+                        <!-- Quiz Mode Content -->
+                        <div id="quizModeContent">
+                            <p class="text-base sm:text-lg md:text-xl text-gray-600 mb-6">What does this word mean? Choose the correct answer:</p>
+                            
+                            <div id="quizOptions" class="space-y-3 mb-6">
+                                <!-- Options generated here -->
+                            </div>
+                            
+                            <div id="quizFeedback" class="hidden mb-4">
+                                <!-- Feedback shown here -->
+                            </div>
+                            
+                            <div id="quizResults" class="text-center">
+                                <div class="flex justify-center gap-4 sm:gap-6 md:gap-8 mb-4">
+                                    <div class="bg-green-100 rounded-lg p-2 sm:p-3">
+                                        <div class="text-lg sm:text-xl md:text-2xl font-bold text-green-600" id="correctCount">0</div>
+                                        <div class="text-xs sm:text-sm text-green-600">Correct</div>
+                                    </div>
+                                    <div class="bg-red-100 rounded-lg p-2 sm:p-3">
+                                        <div class="text-lg sm:text-xl md:text-2xl font-bold text-red-600" id="wrongCount">0</div>
+                                        <div class="text-xs sm:text-sm text-red-600">Wrong</div>
+                                    </div>
+                                    <div class="bg-blue-100 rounded-lg p-2 sm:p-3">
+                                        <div class="text-lg sm:text-xl md:text-2xl font-bold text-blue-600" id="accuracyRate">0%</div>
+                                        <div class="text-xs sm:text-sm text-blue-600">Score</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Test Mode Content -->
+                        <div id="testModeContent" class="hidden">
+                            <p class="text-base sm:text-lg md:text-xl text-gray-600 mb-6">What does this word mean? Type your answer:</p>
+                            
+                            <div class="mb-6">
+                                <input type="text" id="testTextInput" class="w-full p-4 border-2 border-blue-300 rounded-lg focus:border-blue-500 focus:outline-none text-base text-center btn-responsive mb-4" placeholder="Type the meaning here..." onkeypress="handleTestEnter(event)">
+                                <button onclick="submitTestAnswer()" id="submitTestBtn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-6 rounded-lg transition-all text-base btn-responsive">
+                                    ✅ Submit Answer
+                                </button>
+                            </div>
+                            
+                            <div id="testFeedback" class="hidden mb-4">
+                                <!-- Feedback shown here -->
+                            </div>
+                            
+                            <div id="testResults" class="text-center">
+                                <div class="grid grid-cols-2 sm:flex sm:justify-center gap-3 sm:gap-4 md:gap-6 mb-4">
+                                    <div class="bg-green-100 rounded-lg p-2 sm:p-3">
+                                        <div class="text-lg sm:text-xl md:text-2xl font-bold text-green-600" id="testCorrectCount">0</div>
+                                        <div class="text-xs sm:text-sm text-green-600">Correct</div>
+                                    </div>
+                                    <div class="bg-yellow-100 rounded-lg p-2 sm:p-3">
+                                        <div class="text-lg sm:text-xl md:text-2xl font-bold text-yellow-600" id="testPartialCount">0</div>
+                                        <div class="text-xs sm:text-sm text-yellow-600">Partial</div>
+                                    </div>
+                                    <div class="bg-red-100 rounded-lg p-2 sm:p-3">
+                                        <div class="text-lg sm:text-xl md:text-2xl font-bold text-red-600" id="testWrongCount">0</div>
+                                        <div class="text-xs sm:text-sm text-red-600">Wrong</div>
+                                    </div>
+                                    <div class="bg-blue-100 rounded-lg p-2 sm:p-3">
+                                        <div class="text-lg sm:text-xl md:text-2xl font-bold text-blue-600" id="testAccuracyRate">0%</div>
+                                        <div class="text-xs sm:text-sm text-blue-600">Score</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-gray-200 rounded-full h-4 mb-6">
+                        <div class="bg-gradient-to-r from-green-400 to-blue-500 h-4 rounded-full transition-all duration-500" id="progressBar" style="width: 0%"></div>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="flex gap-3 sm:gap-4 justify-center">
+                        <button onclick="previousWord()" id="prevBtn" class="mobile-button bg-gray-500 hover:bg-gray-600 text-white font-bold py-4 px-4 sm:px-6 rounded-lg mobile-text text-base btn-responsive flex-1 max-w-[120px] sm:max-w-[140px]" disabled>
+                            ← Previous
+                        </button>
+                        <button onclick="nextWord()" id="nextBtn" class="mobile-button bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-4 sm:px-6 rounded-lg mobile-text text-base btn-responsive flex-1 max-w-[120px] sm:max-w-[140px]">
+                            Next →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Learning Tip -->
+                <div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-4 sm:p-6 text-center">
+                    <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-purple-600 mb-3">🌟 Learning Tip!</h4>
+                    <p class="text-gray-700 text-sm sm:text-base md:text-lg" id="learningTip">Try to use each new word in a sentence to remember it better!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Page -->
+        <div id="progressPage" class="hidden min-h-screen p-4 sm:p-6 md:p-8 relative page-transition">
+            <div class="relative z-10 max-w-6xl mx-auto">
+                <button onclick="showLanding()" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg font-bold mb-6 text-sm sm:text-base btn-responsive">
+                    ← Back to Dashboard
+                </button>
+                
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 text-center mb-8">📊 Your Learning Progress</h2>
+                
+                <!-- User Profile Section -->
+                <div class="mb-8">
+                    <div class="bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-4 sm:p-6 border-2 border-pink-200 shadow-xl">
+                        <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-pink-700 mb-6 text-center">👤 Your Profile</h3>
+                        
+                        <div class="text-center mb-6">
+                            <div class="flex justify-center mb-4">
+                                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-purple-300 flex items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 overflow-hidden">
+                                    <div id="progressProfilePicture" class="text-4xl sm:text-5xl">🐾</div>
+                                    <img id="progressProfilePhoto" class="w-full h-full object-cover hidden" alt="Profile">
+                                </div>
+                            </div>
+                            <h4 class="text-xl font-bold text-purple-600 mb-2" id="profileName">Loading...</h4>
+                            <div class="flex justify-center gap-4 text-sm text-gray-600">
+                                <span>🗓️ Joined: <span id="joinDate">-</span></span>
+                                <span>🔥 Streak: <span id="currentStreak">0</span> days</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="bg-white rounded-lg p-3 text-center border-2 border-pink-200">
+                                <div class="text-2xl mb-1">🔥</div>
+                                <div class="font-bold text-pink-600" id="longestStreak">0</div>
+                                <div class="text-xs text-pink-600">Best Streak</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 text-center border-2 border-blue-200">
+                                <div class="text-2xl mb-1">⏱️</div>
+                                <div class="font-bold text-blue-600" id="totalPlayTime">0h</div>
+                                <div class="text-xs text-blue-600">Play Time</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 text-center border-2 border-green-200">
+                                <div class="text-2xl mb-1">🏅</div>
+                                <div class="font-bold text-green-600" id="badgeCount">0</div>
+                                <div class="text-xs text-green-600">Badges</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 text-center border-2 border-yellow-200">
+                                <div class="text-2xl mb-1">🎯</div>
+                                <div class="font-bold text-yellow-600" id="weeklyProgress">0/50</div>
+                                <div class="text-xs text-yellow-600">Weekly Goal</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Progress Stats -->
+                <div class="mb-8">
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-4 sm:p-6 border-2 border-blue-200 shadow-xl">
+                        <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-blue-700 mb-6 text-center">🏆 Overall Statistics</h3>
+                        
+                        <div class="responsive-grid mb-8">
+                            <div class="bg-white rounded-xl p-4 sm:p-6 text-center shadow-md border-2 border-green-200">
+                                <div class="text-3xl sm:text-4xl mb-3">🏆</div>
+                                <div class="text-2xl sm:text-3xl font-bold text-green-600" id="progressTotalScore">0</div>
+                                <div class="text-sm sm:text-base text-green-600">Total Points</div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 sm:p-6 text-center shadow-md border-2 border-blue-200">
+                                <div class="text-3xl sm:text-4xl mb-3">📚</div>
+                                <div class="text-2xl sm:text-3xl font-bold text-blue-600" id="progressWordsLearned">0</div>
+                                <div class="text-sm sm:text-base text-blue-600">Words Learned</div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 sm:p-6 text-center shadow-md border-2 border-purple-200">
+                                <div class="text-3xl sm:text-4xl mb-3">🎯</div>
+                                <div class="text-2xl sm:text-3xl font-bold text-purple-600" id="progressLevelsCompleted">0</div>
+                                <div class="text-sm sm:text-base text-purple-600">Levels Done</div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 sm:p-6 text-center shadow-md border-2 border-orange-200">
+                                <div class="text-3xl sm:text-4xl mb-3">⭐</div>
+                                <div class="text-2xl sm:text-3xl font-bold text-orange-600" id="progressAverageScore">0%</div>
+                                <div class="text-sm sm:text-base text-orange-600">Average Score</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Management Section -->
+                <div class="mb-8">
+                    <div class="bg-gradient-to-r from-gray-50 to-blue-50 rounded-2xl p-4 sm:p-6 border-2 border-gray-200 shadow-xl">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-700 mb-4 text-center">💾 Data Management</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                            <button onclick="exportUserData()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-lg font-bold text-sm transition-all btn-responsive">
+                                📥 Export Backup
+                            </button>
+                            <button onclick="importUserData()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-3 rounded-lg font-bold text-sm transition-all btn-responsive">
+                                📤 Import Backup
+                            </button>
+                            <button onclick="showStorageInfo()" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-3 rounded-lg font-bold text-sm transition-all btn-responsive">
+                                📊 Storage Info
+                            </button>
+                        </div>
+                        
+                        <div id="storageInfo" class="hidden bg-white rounded-lg p-4 border-2 border-gray-200 text-center">
+                            <div class="text-sm text-gray-600" id="storageDetails">Loading...</div>
+                        </div>
+                        
+                        <input type="file" id="importFile" accept=".json" class="hidden" onchange="handleFileImport(event)">
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="bg-white bg-opacity-95 backdrop-blur-md rounded-2xl p-4 sm:p-6 shadow-xl text-center">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-700 mb-4">🎯 Quick Actions</h3>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showLevels()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold text-sm sm:text-base transition-all btn-responsive">
+                            🎮 Continue Learning
+                        </button>
+                        <button onclick="resetProgress()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-bold text-sm sm:text-base transition-all btn-responsive">
+                            🔄 Reset Progress
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Name Input Form -->
+    <div id="nameInputOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 mobile-padding p-4">
+        <div class="bg-white rounded-2xl mobile-padding p-4 sm:p-6 md:p-8 max-w-lg w-full shadow-2xl mx-2 sm:mx-4 max-h-[90vh] overflow-y-auto">
+            <!-- Step 1: Name Input -->
+            <div id="nameInputStep" class="text-center">
+                <div class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4">🌟</div>
+                <h2 class="mobile-title text-xl sm:text-2xl md:text-3xl font-bold text-purple-600 mb-3">Welcome to Chota Paws!</h2>
+                <p class="text-gray-600 mobile-text text-sm sm:text-base mb-6">Enter your name to start learning!</p>
+                
+                <form onsubmit="handleNameSubmit(event)">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-bold mb-2 mobile-text text-sm sm:text-base">👤 Your Name:</label>
+                        <input type="text" id="childName" class="w-full p-3 sm:p-4 border-2 border-purple-300 rounded-lg focus:border-purple-500 focus:outline-none mobile-text text-sm sm:text-base text-center font-bold btn-responsive" placeholder="Type your name here..." required maxlength="20">
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="hideNameInput()" class="mobile-button flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-4 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive">
+                            ← Back
+                        </button>
+                        <button type="submit" class="mobile-button flex-1 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-4 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive">
+                            Next: Choose Picture →
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: Profile Picture Selection -->
+            <div id="profilePictureStep" class="hidden">
+                <div class="text-center mb-6">
+                    <div class="text-3xl sm:text-4xl mb-4">🎨</div>
+                    <h2 class="mobile-title text-xl sm:text-2xl font-bold text-purple-600 mb-3">Choose Your Profile Picture!</h2>
+                    <p class="text-gray-600 mobile-text text-sm sm:text-base">Pick your favorite way to show yourself!</p>
+                </div>
+
+                <!-- Current Profile Preview -->
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full border-4 border-purple-300 flex items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 overflow-hidden mb-3">
+                        <div id="currentProfilePreview" class="text-4xl sm:text-5xl">🐾</div>
+                        <img id="currentPhotoPreview" class="w-full h-full object-cover hidden" alt="Profile Preview">
+                    </div>
+                    <p class="text-sm text-gray-600">Your current picture</p>
+                </div>
+
+                <!-- Profile Picture Options -->
+                <div class="grid grid-cols-1 gap-4 mb-6">
+                    <button onclick="showPhotoUpload()" class="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold py-4 px-6 rounded-lg transition-all text-center btn-responsive">
+                        📷 Upload Your Photo
+                    </button>
+                    <button onclick="showEmojiPicker()" class="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-bold py-4 px-6 rounded-lg transition-all text-center btn-responsive">
+                        😊 Choose Emoji Face
+                    </button>
+                    <button onclick="showCartoonPicker()" class="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white font-bold py-4 px-6 rounded-lg transition-all text-center btn-responsive">
+                        🎭 Pick Cartoon Character
+                    </button>
+                </div>
+
+                <!-- Photo Upload Section -->
+                <div id="photoUploadSection" class="hidden mb-6">
+                    <div class="bg-blue-50 rounded-lg p-4 border-2 border-blue-200">
+                        <h4 class="font-bold text-blue-700 mb-3 text-center">📸 Upload Your Photo</h4>
+                        <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full p-3 border-2 border-blue-300 rounded-lg focus:border-blue-500 focus:outline-none btn-responsive mb-3">
+                        <p class="text-xs text-blue-600 text-center">Choose a photo from your device (max 5MB)</p>
+                    </div>
+                </div>
+
+                <!-- Emoji Picker Section -->
+                <div id="emojiPickerSection" class="hidden mb-6">
+                    <div class="bg-yellow-50 rounded-lg p-4 border-2 border-yellow-200">
+                        <h4 class="font-bold text-yellow-700 mb-3 text-center">😊 Choose Your Emoji</h4>
+                        <div class="grid grid-cols-4 sm:grid-cols-6 gap-3">
+                            <button onclick="selectProfilePicture('😊', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😊</button>
+                            <button onclick="selectProfilePicture('😎', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😎</button>
+                            <button onclick="selectProfilePicture('🤗', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">🤗</button>
+                            <button onclick="selectProfilePicture('🥳', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">🥳</button>
+                            <button onclick="selectProfilePicture('😄', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😄</button>
+                            <button onclick="selectProfilePicture('🤩', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">🤩</button>
+                            <button onclick="selectProfilePicture('😇', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😇</button>
+                            <button onclick="selectProfilePicture('🤓', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">🤓</button>
+                            <button onclick="selectProfilePicture('😋', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😋</button>
+                            <button onclick="selectProfilePicture('🤔', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">🤔</button>
+                            <button onclick="selectProfilePicture('😌', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😌</button>
+                            <button onclick="selectProfilePicture('🥰', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">🥰</button>
+                            <button onclick="selectProfilePicture('😍', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😍</button>
+                            <button onclick="selectProfilePicture('🤭', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">🤭</button>
+                            <button onclick="selectProfilePicture('😁', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😁</button>
+                            <button onclick="selectProfilePicture('😆', 'emoji')" class="text-3xl p-3 rounded-lg hover:bg-yellow-200 transition-all btn-responsive">😆</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cartoon Picker Section -->
+                <div id="cartoonPickerSection" class="hidden mb-6">
+                    <div class="bg-green-50 rounded-lg p-4 border-2 border-green-200">
+                        <h4 class="font-bold text-green-700 mb-3 text-center">🎭 Pick Your Character</h4>
+                        <div class="grid grid-cols-4 sm:grid-cols-5 gap-3">
+                            <button onclick="selectProfilePicture('🐶', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐶</button>
+                            <button onclick="selectProfilePicture('🐱', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐱</button>
+                            <button onclick="selectProfilePicture('🐭', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐭</button>
+                            <button onclick="selectProfilePicture('🐹', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐹</button>
+                            <button onclick="selectProfilePicture('🐰', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐰</button>
+                            <button onclick="selectProfilePicture('🦊', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🦊</button>
+                            <button onclick="selectProfilePicture('🐻', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐻</button>
+                            <button onclick="selectProfilePicture('🐼', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐼</button>
+                            <button onclick="selectProfilePicture('🐨', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐨</button>
+                            <button onclick="selectProfilePicture('🐯', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐯</button>
+                            <button onclick="selectProfilePicture('🦁', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🦁</button>
+                            <button onclick="selectProfilePicture('🐸', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐸</button>
+                            <button onclick="selectProfilePicture('🐵', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🐵</button>
+                            <button onclick="selectProfilePicture('🦄', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🦄</button>
+                            <button onclick="selectProfilePicture('🚀', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🚀</button>
+                            <button onclick="selectProfilePicture('⭐', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">⭐</button>
+                            <button onclick="selectProfilePicture('🌟', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🌟</button>
+                            <button onclick="selectProfilePicture('🎈', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🎈</button>
+                            <button onclick="selectProfilePicture('🎯', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🎯</button>
+                            <button onclick="selectProfilePicture('🎨', 'cartoon')" class="text-3xl p-3 rounded-lg hover:bg-green-200 transition-all btn-responsive">🎨</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="goBackToNameInput()" class="mobile-button flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-4 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive">
+                        ← Back to Name
+                    </button>
+                    <button onclick="finishProfileSetup()" class="mobile-button flex-1 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold py-4 rounded-lg transition-all mobile-text text-sm sm:text-base btn-responsive">
+                        🎯 Start Learning!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let childName = '';
+        let userProfilePicture = '🐾';
+        let userProfileType = 'emoji'; // 'emoji', 'cartoon', or 'photo'
+        let userProfilePhotoData = null;
+        let currentLevel = '';
+        let currentWords = [];
+        let currentWordIndex = 0;
+        let score = 0;
+        let learningMode = 'quiz';
+        let quizStats = { correct: 0, wrong: 0, total: 0 };
+        let testStats = { correct: 0, partial: 0, wrong: 0, total: 0 };
+        let hasAnswered = false;
+
+        // Simple session variables (no backend storage)
+        let sessionData = {
+            totalScore: 0,
+            wordsLearned: 0,
+            levelsCompleted: 0
+        };
+
+        // Create floating elements dynamically
+        function createFloatingElements() {
+            const container = document.querySelector('.floating-elements');
+            if (!container) return;
+            
+            const elements = ['📚', '⭐', '🎈', '🌟', '📖', '✨', '🎯', '🌈', '🎨', '🎭', '🎪', '🎊'];
+            
+            // Clear existing elements
+            container.innerHTML = '';
+            
+            // Create floating items
+            for (let i = 0; i < 15; i++) {
+                const item = document.createElement('div');
+                item.className = 'floating-item';
+                item.textContent = elements[Math.floor(Math.random() * elements.length)];
+                
+                // Random positioning
+                item.style.left = Math.random() * 100 + '%';
+                item.style.top = Math.random() * 100 + '%';
+                item.style.animationDelay = Math.random() * 10 + 's';
+                item.style.animationDuration = (8 + Math.random() * 4) + 's';
+                
+                // Random animation type
+                const animations = ['floatBook', 'twinkle', 'floatUp'];
+                item.style.animationName = animations[Math.floor(Math.random() * animations.length)];
+                item.style.animationIterationCount = 'infinite';
+                item.style.animationTimingFunction = 'ease-in-out';
+                
+                container.appendChild(item);
+            }
+        }
+
+        // Word lists
+        const wordLists = {
+            easy: [
+                { word: 'cat', meaning: 'A small furry pet animal', example: 'The cat is sleeping on the sofa.' },
+                { word: 'dog', meaning: 'A friendly pet that barks', example: 'My dog loves to play in the park.' },
+                { word: 'sun', meaning: 'The bright star in the sky', example: 'The sun is shining brightly today.' },
+                { word: 'car', meaning: 'A vehicle with four wheels', example: 'We drove the car to the store.' },
+                { word: 'book', meaning: 'Something you read', example: 'I love reading this book before bed.' },
+                { word: 'tree', meaning: 'A tall plant with leaves', example: 'The big tree gives us shade.' },
+                { word: 'ball', meaning: 'A round toy you can throw', example: 'Let\'s play with the red ball.' },
+                { word: 'fish', meaning: 'An animal that lives in water', example: 'The fish swims in the clear water.' },
+                { word: 'bird', meaning: 'An animal that can fly', example: 'The bird sings beautiful songs.' },
+                { word: 'home', meaning: 'The place where you live', example: 'I feel safe and happy at home.' }
+            ],
+            beginner: [
+                { word: 'happy', meaning: 'Feeling good and joyful', example: 'I am happy when I play with friends.' },
+                { word: 'water', meaning: 'Clear liquid we drink', example: 'Please drink more water to stay healthy.' },
+                { word: 'friend', meaning: 'Someone you like and play with', example: 'My best friend and I love to laugh together.' },
+                { word: 'school', meaning: 'Place where you learn', example: 'I learn many new things at school every day.' },
+                { word: 'family', meaning: 'People who love you', example: 'My family always supports me and cares for me.' },
+                { word: 'color', meaning: 'Red, blue, green are examples', example: 'What is your favorite color to wear?' },
+                { word: 'music', meaning: 'Sounds that make songs', example: 'I love listening to music while I study.' },
+                { word: 'flower', meaning: 'Pretty part of a plant', example: 'The flower smells sweet and looks beautiful.' },
+                { word: 'cookie', meaning: 'Sweet treat you can eat', example: 'Mom baked a delicious chocolate chip cookie.' },
+                { word: 'garden', meaning: 'Place where plants grow', example: 'We grow vegetables in our backyard garden.' },
+                { word: 'window', meaning: 'Glass opening in a wall', example: 'I can see the birds through my window.' },
+                { word: 'picture', meaning: 'Image you can look at', example: 'This picture shows my family at the beach.' },
+                { word: 'birthday', meaning: 'Special day you were born', example: 'We had cake and games at my birthday party.' },
+                { word: 'rainbow', meaning: 'Colorful arc in the sky', example: 'After the rain, we saw a beautiful rainbow.' },
+                { word: 'butterfly', meaning: 'Colorful flying insect', example: 'The butterfly landed gently on the flower.' },
+                { word: 'playground', meaning: 'Fun place to play outside', example: 'Children love to swing and slide at the playground.' },
+                { word: 'sandwich', meaning: 'Food between two bread slices', example: 'I packed a peanut butter sandwich for lunch.' },
+                { word: 'elephant', meaning: 'Large gray animal with trunk', example: 'The elephant used its trunk to pick up food.' },
+                { word: 'bicycle', meaning: 'Two-wheeled vehicle you pedal', example: 'I ride my bicycle to school every morning.' },
+                { word: 'adventure', meaning: 'Exciting journey or experience', example: 'Our camping trip was a great adventure!' }
+            ],
+            intermediate: [
+                { word: 'beautiful', meaning: 'Very pretty or attractive', example: 'The sunset looks beautiful tonight.' },
+                { word: 'important', meaning: 'Something that matters a lot', example: 'It is important to eat healthy food.' },
+                { word: 'different', meaning: 'Not the same as something else', example: 'Each snowflake is different and unique.' },
+                { word: 'wonderful', meaning: 'Amazing and fantastic', example: 'We had a wonderful time at the park.' },
+                { word: 'dangerous', meaning: 'Something that could hurt you', example: 'It is dangerous to cross the street without looking.' },
+                { word: 'comfortable', meaning: 'Feeling relaxed and cozy', example: 'This chair is very comfortable to sit in.' },
+                { word: 'interesting', meaning: 'Something that catches attention', example: 'The museum has many interesting exhibits.' },
+                { word: 'delicious', meaning: 'Food that tastes really good', example: 'Mom made a delicious chocolate cake.' },
+                { word: 'creative', meaning: 'Good at making new things', example: 'She is very creative with her art projects.' },
+                { word: 'generous', meaning: 'Willing to share and give', example: 'He is generous and always helps others.' },
+                { word: 'mysterious', meaning: 'Strange and hard to understand', example: 'The old house has a mysterious history.' },
+                { word: 'fantastic', meaning: 'Extremely good or impressive', example: 'The magic show was absolutely fantastic.' },
+                { word: 'enormous', meaning: 'Very very big', example: 'The elephant is an enormous animal.' },
+                { word: 'brilliant', meaning: 'Very smart or very bright', example: 'She has a brilliant mind for solving puzzles.' },
+                { word: 'peaceful', meaning: 'Calm and quiet', example: 'The garden is a peaceful place to relax.' },
+                { word: 'magical', meaning: 'Like something from fairy tales', example: 'The forest felt magical in the moonlight.' },
+                { word: 'incredible', meaning: 'Hard to believe, amazing', example: 'The acrobat did an incredible flip in the air.' },
+                { word: 'journey', meaning: 'A trip from one place to another', example: 'Our journey to the mountains was exciting.' },
+                { word: 'celebrate', meaning: 'Have a party for something special', example: 'We celebrate birthdays with cake and games.' },
+                { word: 'discover', meaning: 'Find something new', example: 'Scientists discover new things about space.' }
+            ],
+            advanced: [
+                { word: 'magnificent', meaning: 'Extremely beautiful and impressive', example: 'The magnificent castle stood tall on the hill.' },
+                { word: 'extraordinary', meaning: 'Very unusual and remarkable', example: 'She has extraordinary talent for music.' },
+                { word: 'sophisticated', meaning: 'Complex and refined', example: 'The sophisticated computer can solve difficult problems.' },
+                { word: 'tremendous', meaning: 'Very great in size or amount', example: 'The team made a tremendous effort to win.' },
+                { word: 'fascinating', meaning: 'Extremely interesting', example: 'The documentary about space was fascinating.' },
+                { word: 'spectacular', meaning: 'Very impressive to see', example: 'The fireworks display was spectacular.' },
+                { word: 'phenomenal', meaning: 'Very remarkable and outstanding', example: 'His phenomenal memory helps him learn quickly.' },
+                { word: 'marvelous', meaning: 'Causing wonder and admiration', example: 'The marvelous performance received a standing ovation.' },
+                { word: 'exceptional', meaning: 'Unusually good or outstanding', example: 'She is an exceptional student in mathematics.' },
+                { word: 'remarkable', meaning: 'Worthy of attention and notice', example: 'The remarkable discovery changed science forever.' },
+                { word: 'astonishing', meaning: 'Very surprising and impressive', example: 'The magician performed astonishing tricks.' },
+                { word: 'overwhelming', meaning: 'Very intense and powerful', example: 'The support from fans was overwhelming.' },
+                { word: 'breathtaking', meaning: 'Extremely impressive or beautiful', example: 'The view from the mountain was breathtaking.' },
+                { word: 'incomparable', meaning: 'So good that nothing can match it', example: 'Her incomparable skill made her the best player.' },
+                { word: 'unforgettable', meaning: 'Impossible to forget', example: 'The graduation ceremony was an unforgettable moment.' },
+                { word: 'revolutionary', meaning: 'Involving complete change', example: 'The revolutionary invention changed how we communicate.' },
+                { word: 'unprecedented', meaning: 'Never done or known before', example: 'The unprecedented event surprised everyone.' },
+                { word: 'quintessential', meaning: 'Perfect example of something', example: 'She is the quintessential example of a good leader.' },
+                { word: 'mesmerizing', meaning: 'Holding complete attention', example: 'The mesmerizing dance performance captivated the audience.' },
+                { word: 'stupendous', meaning: 'Extremely impressive', example: 'The stupendous achievement broke all records.' }
+            ]
+        };
+
+        // Add mixed level
+        wordLists.mixed = [...wordLists.easy, ...wordLists.beginner, ...wordLists.intermediate, ...wordLists.advanced];
+
+        // Alphabet and number data with proper phonetic sounds
+        const alphabetData = {
+            'A': { sound: 'A for Apple', phonetic: 'ay', examples: 'Apple, Ant, Airplane, Amazing' },
+            'B': { sound: 'B for Ball', phonetic: 'bee', examples: 'Ball, Book, Butterfly, Beautiful' },
+            'C': { sound: 'C for Cat', phonetic: 'see', examples: 'Cat, Car, Cookie, Colorful' },
+            'D': { sound: 'D for Dog', phonetic: 'dee', examples: 'Dog, Duck, Door, Delicious' },
+            'E': { sound: 'E for Elephant', phonetic: 'ee', examples: 'Elephant, Egg, Eye, Exciting' },
+            'F': { sound: 'F for Fish', phonetic: 'eff', examples: 'Fish, Flower, Fun, Fantastic' },
+            'G': { sound: 'G for Giraffe', phonetic: 'jee', examples: 'Giraffe, Green, Game, Great' },
+            'H': { sound: 'H for House', phonetic: 'aych', examples: 'House, Hat, Happy, Helpful' },
+            'I': { sound: 'I for Ice cream', phonetic: 'eye', examples: 'Ice cream, Igloo, Island, Incredible' },
+            'J': { sound: 'J for Jump', phonetic: 'jay', examples: 'Jump, Juice, Joyful, Journey' },
+            'K': { sound: 'K for Kite', phonetic: 'kay', examples: 'Kite, King, Kind, Knowledge' },
+            'L': { sound: 'L for Lion', phonetic: 'ell', examples: 'Lion, Lamp, Love, Learning' },
+            'M': { sound: 'M for Mouse', phonetic: 'em', examples: 'Mouse, Moon, Music, Magical' },
+            'N': { sound: 'N for Nest', phonetic: 'en', examples: 'Nest, Night, Nice, Nature' },
+            'O': { sound: 'O for Orange', phonetic: 'oh', examples: 'Orange, Ocean, Owl, Outstanding' },
+            'P': { sound: 'P for Penguin', phonetic: 'pee', examples: 'Penguin, Pizza, Play, Perfect' },
+            'Q': { sound: 'Q for Queen', phonetic: 'cue', examples: 'Queen, Question, Quick, Quality' },
+            'R': { sound: 'R for Rainbow', phonetic: 'ar', examples: 'Rainbow, Robot, Run, Remarkable' },
+            'S': { sound: 'S for Sun', phonetic: 'ess', examples: 'Sun, Star, Smile, Special' },
+            'T': { sound: 'T for Tiger', phonetic: 'tee', examples: 'Tiger, Tree, Toy, Terrific' },
+            'U': { sound: 'U for Umbrella', phonetic: 'you', examples: 'Umbrella, Under, Up, Unique' },
+            'V': { sound: 'V for Violin', phonetic: 'vee', examples: 'Violin, Vegetable, Very, Valuable' },
+            'W': { sound: 'W for Water', phonetic: 'double-you', examples: 'Water, Wind, Wonderful, Wise' },
+            'X': { sound: 'X for X-ray', phonetic: 'ex', examples: 'X-ray, Box, Fox, eXciting' },
+            'Y': { sound: 'Y for Yellow', phonetic: 'why', examples: 'Yellow, Yes, Yummy, Young' },
+            'Z': { sound: 'Z for Zebra', phonetic: 'zee', examples: 'Zebra, Zoo, Zero, Amazing' }
+        };
+
+        const numberData = {
+            '0': { sound: 'Zero for Nothing', phonetic: 'zee-roh', examples: 'Zero cookies, Nothing, Empty' },
+            '1': { sound: 'One for Single', phonetic: 'wun', examples: 'One apple, Single, First' },
+            '2': { sound: 'Two for Pair', phonetic: 'too', examples: 'Two eyes, Pair, Second' },
+            '3': { sound: 'Three for Triangle', phonetic: 'three', examples: 'Three wheels, Triple, Third' },
+            '4': { sound: 'Four for Square', phonetic: 'for', examples: 'Four legs, Quadruple, Fourth' },
+            '5': { sound: 'Five for Hand', phonetic: 'five', examples: 'Five fingers, Hand, Fifth' },
+            '6': { sound: 'Six for Hexagon', phonetic: 'six', examples: 'Six sides, Half dozen, Sixth' },
+            '7': { sound: 'Seven for Week', phonetic: 'sev-en', examples: 'Seven days, Week, Seventh' },
+            '8': { sound: 'Eight for Spider', phonetic: 'ate', examples: 'Eight legs, Spider, Eighth' },
+            '9': { sound: 'Nine for Cat', phonetic: 'nine', examples: 'Nine lives, Cat, Ninth' }
+        };
+
+
+
+        // Initialize app
+        function init() {
+            // Create animated background elements
+            createFloatingElements();
+            
+            // Refresh floating elements periodically for variety
+            setInterval(createFloatingElements, 30000);
+            
+            // Always show welcome page (no backend storage)
+            showWelcomePage();
+        }
+
+        // Page navigation functions
+        function showWelcomePage() {
+            hideAllPages();
+            document.getElementById('welcomePage').classList.remove('hidden');
+            document.getElementById('welcomePage').classList.add('show');
+        }
+
+        function showMainDashboard() {
+            hideAllPages();
+            document.getElementById('mainDashboard').classList.remove('hidden');
+            document.getElementById('mainDashboard').classList.add('show');
+            showLanding();
+        }
+
+        function showLanding() {
+            hideAllSubPages();
+            document.getElementById('landingPage').classList.remove('hidden');
+        }
+
+        function showLevels() {
+            hideAllSubPages();
+            document.getElementById('levelPage').classList.remove('hidden');
+        }
+
+        function showProgressPage() {
+            hideAllSubPages();
+            document.getElementById('progressPage').classList.remove('hidden');
+            updateProgressDisplay();
+        }
+
+        function hideAllPages() {
+            const pages = ['welcomePage', 'mainDashboard'];
+            pages.forEach(pageId => {
+                const page = document.getElementById(pageId);
+                page.classList.add('hidden');
+                page.classList.remove('show');
+            });
+        }
+
+        function hideAllSubPages() {
+            const subPages = ['landingPage', 'levelPage', 'gamePage', 'progressPage'];
+            subPages.forEach(pageId => {
+                document.getElementById(pageId).classList.add('hidden');
+            });
+        }
+
+        // Name input functions
+        function showNameInput() {
+            document.getElementById('nameInputOverlay').classList.remove('hidden');
+            setTimeout(() => document.getElementById('childName').focus(), 100);
+        }
+
+        function hideNameInput() {
+            document.getElementById('nameInputOverlay').classList.add('hidden');
+            document.getElementById('childName').value = '';
+        }
+
+        function handleNameSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('childName').value.trim();
+            
+            if (!name) {
+                showFieldError('childName', 'Please enter your name!');
+                return;
+            }
+            
+            // Store name and move to profile picture step
+            childName = name;
+            document.getElementById('welcomeUser').textContent = name;
+            
+            // Show profile picture selection step
+            document.getElementById('nameInputStep').classList.add('hidden');
+            document.getElementById('profilePictureStep').classList.remove('hidden');
+            
+            showSuccessMessage(`👋 Hi ${name}! Now choose your profile picture!`);
+        }
+
+        function goBackToNameInput() {
+            document.getElementById('profilePictureStep').classList.add('hidden');
+            document.getElementById('nameInputStep').classList.remove('hidden');
+            hideAllProfileSections();
+        }
+
+        function finishProfileSetup() {
+            // Update profile pictures across the app
+            updateAllProfilePictures();
+            
+            hideNameInput();
+            showMainDashboard();
+            showSuccessMessage(`🎉 Welcome to Chota Paws, ${childName}! Let's start learning!`);
+        }
+
+        // Profile picture management functions
+        function showPhotoUpload() {
+            hideAllProfileSections();
+            document.getElementById('photoUploadSection').classList.remove('hidden');
+        }
+
+        function showEmojiPicker() {
+            hideAllProfileSections();
+            document.getElementById('emojiPickerSection').classList.remove('hidden');
+        }
+
+        function showCartoonPicker() {
+            hideAllProfileSections();
+            document.getElementById('cartoonPickerSection').classList.remove('hidden');
+        }
+
+        function hideAllProfileSections() {
+            document.getElementById('photoUploadSection').classList.add('hidden');
+            document.getElementById('emojiPickerSection').classList.add('hidden');
+            document.getElementById('cartoonPickerSection').classList.add('hidden');
+        }
+
+        function selectProfilePicture(picture, type) {
+            userProfilePicture = picture;
+            userProfileType = type;
+            userProfilePhotoData = null;
+            
+            // Update preview
+            document.getElementById('currentProfilePreview').textContent = picture;
+            document.getElementById('currentPhotoPreview').classList.add('hidden');
+            
+            // Hide all sections after selection
+            hideAllProfileSections();
+            
+            showSuccessMessage(`✨ Great choice! Your profile picture has been updated!`);
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Check file size (limit to 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showErrorMessage('📸 Photo is too large! Please choose a smaller image (under 5MB).');
+                return;
+            }
+            
+            // Check file type
+            if (!file.type.startsWith('image/')) {
+                showErrorMessage('📸 Please select a valid image file!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                userProfilePhotoData = e.target.result;
+                userProfileType = 'photo';
+                userProfilePicture = null;
+                
+                // Update preview
+                document.getElementById('currentProfilePreview').textContent = '';
+                const photoPreview = document.getElementById('currentPhotoPreview');
+                photoPreview.src = userProfilePhotoData;
+                photoPreview.classList.remove('hidden');
+                
+                // Hide upload section
+                hideAllProfileSections();
+                
+                showSuccessMessage('📸 Photo uploaded successfully! Looking great!');
+            };
+            
+            reader.onerror = function() {
+                showErrorMessage('📸 Error uploading photo. Please try again!');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        function updateAllProfilePictures() {
+            // Update header profile picture
+            const headerPicture = document.getElementById('headerProfilePicture');
+            const headerPhoto = document.getElementById('headerProfilePhoto');
+            
+            // Update progress page profile picture
+            const progressPicture = document.getElementById('progressProfilePicture');
+            const progressPhoto = document.getElementById('progressProfilePhoto');
+            
+            if (userProfileType === 'photo' && userProfilePhotoData) {
+                // Show photo
+                headerPicture.textContent = '';
+                headerPhoto.src = userProfilePhotoData;
+                headerPhoto.classList.remove('hidden');
+                
+                progressPicture.textContent = '';
+                progressPhoto.src = userProfilePhotoData;
+                progressPhoto.classList.remove('hidden');
+            } else {
+                // Show emoji/cartoon
+                headerPicture.textContent = userProfilePicture;
+                headerPhoto.classList.add('hidden');
+                
+                progressPicture.textContent = userProfilePicture;
+                progressPhoto.classList.add('hidden');
+            }
+        }
+
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            field.style.borderColor = '#ef4444';
+            field.style.backgroundColor = '#fef2f2';
+            const originalPlaceholder = field.placeholder;
+            field.placeholder = message;
+            
+            setTimeout(() => {
+                field.style.borderColor = '#a855f7';
+                field.style.backgroundColor = 'white';
+                field.placeholder = originalPlaceholder;
+            }, 3000);
+        }
+
+        // Game functions
+        function startGame(level) {
+            currentLevel = level;
+            currentWords = [...wordLists[level]];
+            currentWordIndex = 0;
+            score = 0;
+            learningMode = 'quiz';
+            quizStats = { correct: 0, wrong: 0, total: 0 };
+            testStats = { correct: 0, partial: 0, wrong: 0, total: 0 };
+            hasAnswered = false;
+
+            // Shuffle words for variety
+            for (let i = currentWords.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentWords[i], currentWords[j]] = [currentWords[j], currentWords[i]];
+            }
+
+            hideAllSubPages();
+            document.getElementById('gamePage').classList.remove('hidden');
+            
+            // Update UI
+            document.getElementById('gameTitle').textContent = `Learning ${level.charAt(0).toUpperCase() + level.slice(1)} Words! 🎮`;
+            document.getElementById('levelName').textContent = level.charAt(0).toUpperCase() + level.slice(1);
+            document.getElementById('totalWords').textContent = currentWords.length;
+            
+            setLearningMode('quiz');
+            loadCurrentWord();
+        }
+
+        function loadCurrentWord() {
+            if (currentWordIndex >= currentWords.length) {
+                completeGame();
+                return;
+            }
+
+            const word = currentWords[currentWordIndex];
+            document.getElementById('currentWord').textContent = word.word.toUpperCase();
+            document.getElementById('currentWordNumber').textContent = currentWordIndex + 1;
+            
+            // Update progress bar
+            const progress = ((currentWordIndex + 1) / currentWords.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentWordIndex === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.textContent = currentWordIndex === currentWords.length - 1 ? 'Finish' : 'Next →';
+            
+            // Style next button based on answer status
+            if (!hasAnswered) {
+                nextBtn.className = 'mobile-button bg-gray-400 text-gray-600 font-bold py-4 px-4 sm:px-6 rounded-lg mobile-text text-base btn-responsive flex-1 max-w-[120px] sm:max-w-[140px] cursor-not-allowed';
+            } else {
+                nextBtn.className = 'mobile-button bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-4 sm:px-6 rounded-lg mobile-text text-base btn-responsive flex-1 max-w-[120px] sm:max-w-[140px]';
+            }
+            
+            hasAnswered = false;
+            
+            if (learningMode === 'quiz') {
+                loadQuizMode();
+            } else {
+                loadTestMode();
+            }
+            
+            updateStats();
+        }
+
+        function setLearningMode(mode) {
+            learningMode = mode;
+            
+            const quizBtn = document.getElementById('quizModeBtn');
+            const testBtn = document.getElementById('testModeBtn');
+            const quizContent = document.getElementById('quizModeContent');
+            const testContent = document.getElementById('testModeContent');
+            
+            if (mode === 'quiz') {
+                quizBtn.className = 'bg-purple-600 text-white font-bold py-3 px-4 sm:px-6 rounded-lg transition-all text-base btn-responsive flex-1 max-w-[150px]';
+                testBtn.className = 'bg-gray-300 text-gray-600 font-bold py-3 px-4 sm:px-6 rounded-lg transition-all text-base btn-responsive flex-1 max-w-[150px]';
+                quizContent.classList.remove('hidden');
+                testContent.classList.add('hidden');
+                loadQuizMode();
+            } else {
+                quizBtn.className = 'bg-gray-300 text-gray-600 font-bold py-3 px-4 sm:px-6 rounded-lg transition-all text-base btn-responsive flex-1 max-w-[150px]';
+                testBtn.className = 'bg-purple-600 text-white font-bold py-3 px-4 sm:px-6 rounded-lg transition-all text-base btn-responsive flex-1 max-w-[150px]';
+                quizContent.classList.add('hidden');
+                testContent.classList.remove('hidden');
+                loadTestMode();
+            }
+        }
+
+        function loadQuizMode() {
+            const word = currentWords[currentWordIndex];
+            const optionsContainer = document.getElementById('quizOptions');
+            
+            // Generate wrong options
+            const allWords = Object.values(wordLists).flat();
+            const wrongOptions = [];
+            
+            while (wrongOptions.length < 3) {
+                const randomWord = allWords[Math.floor(Math.random() * allWords.length)];
+                if (randomWord.meaning !== word.meaning && !wrongOptions.includes(randomWord.meaning)) {
+                    wrongOptions.push(randomWord.meaning);
+                }
+            }
+            
+            // Create options array and shuffle
+            const options = [word.meaning, ...wrongOptions];
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+            
+            // Create option buttons
+            optionsContainer.innerHTML = '';
+            options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-4 px-6 rounded-lg transition-all text-left text-sm sm:text-base btn-responsive';
+                button.textContent = option;
+                button.onclick = () => selectQuizOption(option, word.meaning, button);
+                optionsContainer.appendChild(button);
+            });
+            
+            // Clear feedback
+            document.getElementById('quizFeedback').classList.add('hidden');
+        }
+
+        function selectQuizOption(selected, correct, button) {
+            if (hasAnswered) return;
+            
+            hasAnswered = true;
+            const isCorrect = selected === correct;
+            const word = currentWords[currentWordIndex];
+            
+            // Update button colors
+            const allButtons = document.querySelectorAll('#quizOptions button');
+            allButtons.forEach(btn => {
+                if (btn.textContent === correct) {
+                    btn.className = 'w-full bg-green-500 text-white font-bold py-4 px-6 rounded-lg text-left text-sm sm:text-base btn-responsive';
+                } else if (btn === button && !isCorrect) {
+                    btn.className = 'w-full bg-red-500 text-white font-bold py-4 px-6 rounded-lg text-left text-sm sm:text-base btn-responsive';
+                } else {
+                    btn.className = 'w-full bg-gray-300 text-gray-600 font-bold py-4 px-6 rounded-lg text-left text-sm sm:text-base btn-responsive';
+                }
+                btn.onclick = null;
+            });
+            
+            // Update stats
+            quizStats.total++;
+            if (isCorrect) {
+                quizStats.correct++;
+                score += 10;
+                showSuccessMessage('🎉 Correct! Great job!');
+            } else {
+                quizStats.wrong++;
+                showErrorMessage('❌ Not quite right. Try again next time!');
+            }
+            
+            // Show feedback
+            const feedback = document.getElementById('quizFeedback');
+            feedback.innerHTML = `
+                <div class="bg-${isCorrect ? 'green' : 'red'}-100 border border-${isCorrect ? 'green' : 'red'}-300 rounded-lg p-4 text-center">
+                    <div class="text-2xl mb-2">${isCorrect ? '🎉' : '❌'}</div>
+                    <div class="font-bold text-${isCorrect ? 'green' : 'red'}-700 mb-2">
+                        ${isCorrect ? 'Correct!' : 'Not quite right!'}
+                    </div>
+                    <div class="text-gray-700 mb-2">
+                        <strong>"${word.word}"</strong> means: ${word.meaning}
+                    </div>
+                    <div class="text-sm text-gray-600">
+                        Example: ${word.example}
+                    </div>
+                </div>
+            `;
+            feedback.classList.remove('hidden');
+            
+            updateStats();
+            document.getElementById('gameScore').textContent = score;
+            
+            // Update next button appearance after answering
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.className = 'mobile-button bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-4 sm:px-6 rounded-lg mobile-text text-base btn-responsive flex-1 max-w-[120px] sm:max-w-[140px]';
+        }
+
+        function loadTestMode() {
+            document.getElementById('testTextInput').value = '';
+            document.getElementById('testFeedback').classList.add('hidden');
+            document.getElementById('testTextInput').focus();
+        }
+
+        function handleTestEnter(event) {
+            if (event.key === 'Enter') {
+                submitTestAnswer();
+            }
+        }
+
+        function submitTestAnswer() {
+            if (hasAnswered) return;
+            
+            const userAnswer = document.getElementById('testTextInput').value.trim().toLowerCase();
+            const word = currentWords[currentWordIndex];
+            const correctAnswer = word.meaning.toLowerCase();
+            
+            if (!userAnswer) {
+                showErrorMessage('Please type an answer!');
+                return;
+            }
+            
+            hasAnswered = true;
+            
+            // Check answer similarity
+            let isCorrect = false;
+            let isPartial = false;
+            
+            if (userAnswer === correctAnswer) {
+                isCorrect = true;
+            } else if (correctAnswer.includes(userAnswer) || userAnswer.includes(correctAnswer.split(' ')[0])) {
+                isPartial = true;
+            }
+            
+            // Update stats
+            testStats.total++;
+            if (isCorrect) {
+                testStats.correct++;
+                score += 15; // More points for test mode
+                showSuccessMessage('🎉 Perfect! Excellent answer!');
+            } else if (isPartial) {
+                testStats.partial++;
+                score += 8;
+                showSuccessMessage('👍 Close! Partially correct!');
+            } else {
+                testStats.wrong++;
+                showErrorMessage('❌ Not quite right. Keep trying!');
+            }
+            
+            // Show feedback
+            const feedback = document.getElementById('testFeedback');
+            const feedbackColor = isCorrect ? 'green' : isPartial ? 'yellow' : 'red';
+            const feedbackIcon = isCorrect ? '🎉' : isPartial ? '👍' : '❌';
+            const feedbackText = isCorrect ? 'Perfect!' : isPartial ? 'Close!' : 'Not quite right!';
+            
+            feedback.innerHTML = `
+                <div class="bg-${feedbackColor}-100 border border-${feedbackColor}-300 rounded-lg p-4 text-center">
+                    <div class="text-2xl mb-2">${feedbackIcon}</div>
+                    <div class="font-bold text-${feedbackColor}-700 mb-2">${feedbackText}</div>
+                    <div class="text-gray-700 mb-2">
+                        Your answer: <strong>"${userAnswer}"</strong>
+                    </div>
+                    <div class="text-gray-700 mb-2">
+                        Correct answer: <strong>"${word.meaning}"</strong>
+                    </div>
+                    <div class="text-sm text-gray-600">
+                        Example: ${word.example}
+                    </div>
+                </div>
+            `;
+            feedback.classList.remove('hidden');
+            
+            updateStats();
+            document.getElementById('gameScore').textContent = score;
+            
+            // Update next button appearance after answering
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.className = 'mobile-button bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-4 sm:px-6 rounded-lg mobile-text text-base btn-responsive flex-1 max-w-[120px] sm:max-w-[140px]';
+        }
+
+        function updateStats() {
+            if (learningMode === 'quiz') {
+                document.getElementById('correctCount').textContent = quizStats.correct;
+                document.getElementById('wrongCount').textContent = quizStats.wrong;
+                const accuracy = quizStats.total > 0 ? Math.round((quizStats.correct / quizStats.total) * 100) : 0;
+                document.getElementById('accuracyRate').textContent = accuracy + '%';
+            } else {
+                document.getElementById('testCorrectCount').textContent = testStats.correct;
+                document.getElementById('testPartialCount').textContent = testStats.partial;
+                document.getElementById('testWrongCount').textContent = testStats.wrong;
+                const accuracy = testStats.total > 0 ? Math.round(((testStats.correct * 2 + testStats.partial) / (testStats.total * 2)) * 100) : 0;
+                document.getElementById('testAccuracyRate').textContent = accuracy + '%';
+            }
+        }
+
+        function nextWord() {
+            // Check if user has answered the current question
+            if (!hasAnswered) {
+                if (learningMode === 'quiz') {
+                    showErrorMessage('🤔 Please select an answer before moving to the next word!');
+                } else {
+                    showErrorMessage('✍️ Please type your answer before moving to the next word!');
+                }
+                return;
+            }
+            
+            if (currentWordIndex < currentWords.length - 1) {
+                currentWordIndex++;
+                loadCurrentWord();
+            } else {
+                completeGame();
+            }
+        }
+
+        function previousWord() {
+            if (currentWordIndex > 0) {
+                currentWordIndex--;
+                loadCurrentWord();
+            }
+        }
+
+        function backToLevels() {
+            showLevels();
+        }
+
+        function completeGame() {
+            // Update simple session data (no backend storage)
+            sessionData.totalScore += score;
+            sessionData.wordsLearned += currentWords.length;
+            sessionData.levelsCompleted++;
+            
+            showSuccessMessage(`🎉 Level completed! You earned ${score} points!`);
+            
+            // Show completion celebration
+            setTimeout(() => {
+                showLevels();
+            }, 2000);
+        }
+
+
+
+        // Enhanced Text-to-Speech function
+        function speakText(text, rate = 0.7, pitch = 1.1) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = rate;
+                utterance.pitch = pitch;
+                utterance.volume = 0.9;
+                
+                // Set up voice and speak
+                const voices = speechSynthesis.getVoices();
+                
+                // Try to find the best voice for children
+                const preferredVoice = voices.find(voice => 
+                    (voice.name.includes('Google') && voice.lang.startsWith('en')) ||
+                    (voice.name.includes('Microsoft') && voice.lang.startsWith('en')) ||
+                    (voice.name.includes('Female') && voice.lang.startsWith('en')) ||
+                    voice.lang.startsWith('en-US') ||
+                    voice.lang.startsWith('en-GB')
+                );
+                
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+                
+                // Handle voice loading
+                if (voices.length > 0) {
+                    speechSynthesis.speak(utterance);
+                } else {
+                    speechSynthesis.addEventListener('voiceschanged', () => {
+                        const newVoices = speechSynthesis.getVoices();
+                        const newPreferredVoice = newVoices.find(voice => 
+                            voice.lang.startsWith('en')
+                        );
+                        if (newPreferredVoice) {
+                            utterance.voice = newPreferredVoice;
+                        }
+                        speechSynthesis.speak(utterance);
+                    }, { once: true });
+                }
+            }
+        }
+
+        // Enhanced alphabet learning functions
+        function playAlphabet(letter) {
+            const data = alphabetData[letter];
+            if (data) {
+                const display = document.getElementById('alphabetDisplay');
+                document.getElementById('displayLetter').textContent = letter;
+                document.getElementById('displaySound').textContent = data.sound;
+                document.getElementById('displayExamples').textContent = `Examples: ${data.examples}`;
+                display.classList.remove('hidden');
+                
+                // Add visual feedback to the clicked button
+                const buttons = document.querySelectorAll('.alphabet-btn');
+                buttons.forEach(btn => {
+                    if (btn.textContent === letter) {
+                        btn.style.transform = 'scale(1.15)';
+                        btn.style.boxShadow = '0 8px 16px rgba(0,0,0,0.3)';
+                        btn.style.background = '#fbbf24';
+                        btn.style.color = '#1f2937';
+                        
+                        setTimeout(() => {
+                            btn.style.transform = 'scale(1)';
+                            btn.style.boxShadow = '';
+                            btn.style.background = '';
+                            btn.style.color = '';
+                        }, 400);
+                    }
+                });
+                
+                // Enhanced speech with better pronunciation
+                const speechText = `${letter} for ${data.sound.split(' for ')[1]}. ${letter} sounds like ${data.phonetic}`;
+                speakText(speechText, 0.6, 1.2);
+                
+                // Also speak examples after a short delay
+                setTimeout(() => {
+                    speakText(`Examples: ${data.examples}`, 0.7, 1.1);
+                }, 2500);
+                
+                showSuccessMessage(`🔊 ${data.sound} - Listen carefully!`);
+            }
+        }
+
+        function playNumber(number) {
+            const data = numberData[number];
+            if (data) {
+                const display = document.getElementById('alphabetDisplay');
+                document.getElementById('displayLetter').textContent = number;
+                document.getElementById('displaySound').textContent = data.sound;
+                document.getElementById('displayExamples').textContent = `Examples: ${data.examples}`;
+                display.classList.remove('hidden');
+                
+                // Add visual feedback to the clicked button
+                const buttons = document.querySelectorAll('.number-btn');
+                buttons.forEach(btn => {
+                    if (btn.textContent === number) {
+                        btn.style.transform = 'scale(1.15)';
+                        btn.style.boxShadow = '0 8px 16px rgba(0,0,0,0.3)';
+                        btn.style.background = '#fbbf24';
+                        btn.style.color = '#1f2937';
+                        
+                        setTimeout(() => {
+                            btn.style.transform = 'scale(1)';
+                            btn.style.boxShadow = '';
+                            btn.style.background = '';
+                            btn.style.color = '';
+                        }, 400);
+                    }
+                });
+                
+                // Enhanced speech with better pronunciation
+                const speechText = `Number ${number}. ${data.sound.split(' for ')[0]} sounds like ${data.phonetic}`;
+                speakText(speechText, 0.6, 1.2);
+                
+                // Also speak examples after a short delay
+                setTimeout(() => {
+                    speakText(`Examples: ${data.examples}`, 0.7, 1.1);
+                }, 2500);
+                
+                showSuccessMessage(`🔊 ${data.sound} - Listen carefully!`);
+            }
+        }
+
+        // Progress functions
+        function updateProgressDisplay() {
+            // Update profile section with simple session data
+            updateAllProfilePictures();
+            document.getElementById('profileName').textContent = childName || 'Guest User';
+            document.getElementById('joinDate').textContent = new Date().toLocaleDateString();
+            document.getElementById('currentStreak').textContent = '0';
+            document.getElementById('longestStreak').textContent = '0';
+            document.getElementById('totalPlayTime').textContent = '0h';
+            document.getElementById('badgeCount').textContent = '0';
+            document.getElementById('weeklyProgress').textContent = `${sessionData.wordsLearned}/50`;
+            
+            // Update main stats with session data
+            document.getElementById('progressTotalScore').textContent = sessionData.totalScore;
+            document.getElementById('progressWordsLearned').textContent = sessionData.wordsLearned;
+            document.getElementById('progressLevelsCompleted').textContent = sessionData.levelsCompleted;
+            document.getElementById('progressAverageScore').textContent = '0%';
+        }
+
+        // Data management functions (simplified - no backend)
+        function exportUserData() {
+            showErrorMessage('📥 Export feature not available in this version');
+        }
+
+        function importUserData() {
+            showErrorMessage('📤 Import feature not available in this version');
+        }
+
+        function handleFileImport(event) {
+            // Not used in this version
+        }
+
+        function showStorageInfo() {
+            const storageDiv = document.getElementById('storageInfo');
+            const detailsDiv = document.getElementById('storageDetails');
+            
+            detailsDiv.innerHTML = `
+                <div class="text-center text-gray-600">
+                    <div class="text-lg mb-2">💾</div>
+                    <div>No backend storage in this version</div>
+                    <div class="text-sm mt-2">Progress is only saved for current session</div>
+                </div>
+            `;
+            
+            storageDiv.classList.toggle('hidden');
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset current session progress?')) {
+                sessionData = {
+                    totalScore: 0,
+                    wordsLearned: 0,
+                    levelsCompleted: 0
+                };
+                
+                updateProgressDisplay();
+                showSuccessMessage('🔄 Session progress reset!');
+            }
+        }
+
+
+        function handleLogout() {
+            if (confirm('🤔 Are you sure you want to logout? Your current session progress will be lost.')) {
+                // Clear all session variables
+                childName = '';
+                currentUser = null;
+                userProfilePicture = '🐾';
+                userProfileType = 'emoji';
+                userProfilePhotoData = null;
+                currentLevel = '';
+                currentWords = [];
+                currentWordIndex = 0;
+                score = 0;
+                learningMode = 'quiz';
+                quizStats = { correct: 0, wrong: 0, total: 0 };
+                testStats = { correct: 0, partial: 0, wrong: 0, total: 0 };
+                hasAnswered = false;
+
+                // Reset session data
+                sessionData = {
+                    totalScore: 0,
+                    wordsLearned: 0,
+                    levelsCompleted: 0
+                };
+
+                // Clear UI elements safely
+                var el;
+                el = document.getElementById('welcomeUser'); if (el) el.textContent = '';
+                el = document.getElementById('childName'); if (el) el.value = '';
+                el = document.getElementById('currentProfilePreview'); if (el) el.textContent = '🐾';
+                el = document.getElementById('currentPhotoPreview'); if (el) el.classList.add('hidden');
+                if (typeof hideAllProfileSections === 'function') hideAllProfileSections();
+                el = document.getElementById('photoInput'); if (el) el.value = '';
+
+                // Proper page transition
+                if (typeof hideAllPages === 'function') hideAllPages();
+                if (typeof hideAllSubPages === 'function') hideAllSubPages();
+                if (typeof showWelcomePage === 'function') showWelcomePage();
+
+                showSuccessMessage('👋 Successfully logged out! Come back soon!');
+            }
+        }
+
+        function celebrateWelcome() {
+            const title = event.target;
+            title.style.transform = 'scale(1.1)';
+            title.style.color = '#ff6b6b';
+            setTimeout(() => {
+                title.style.transform = 'scale(1)';
+                title.style.color = '#ffffff';
+            }, 300);
+            showSuccessMessage('🎉 Welcome to the most fun learning adventure!');
+        }
+
+        // Message functions
+        function showSuccessMessage(message) {
+            showMessage(message, 'success');
+        }
+
+        function showErrorMessage(message) {
+            showMessage(message, 'error');
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-4 right-4 z-[100] p-4 rounded-lg shadow-lg font-bold text-white max-w-sm ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.parentNode.removeChild(messageDiv);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize the app when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96c9a28a011ea719',t:'MTc1NDc2NzQ4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
